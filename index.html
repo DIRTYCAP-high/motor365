@@ -1134,7 +1134,7 @@ void main(){ vL = aP; gl_Position = vec4(aP.x * 2. - 1., 1. - aP.y * 2., 0., 1.)
 precision highp float;
 in vec2 vL; out vec4 o;
 uniform vec2 uS;
-uniform float uP, uPow, uF;
+uniform float uP, uPow, uF, uWide;
 uniform vec3 uBg, uBlue, uBlue2, uRed, uStreak;
 
 float g(vec2 d, vec2 s){ d /= s; return exp(-dot(d, d)); }
@@ -1148,6 +1148,8 @@ void main(){
   float f = fract(px.x / P) - .5;
   float sx = (k + .5) * P - f * P * 2.6;
   vec2 q = vec2(sx, px.y) / uS;
+  /* На широких мониторах поджимаем свет к центру, чтобы он оставался за контентом */
+  q.x = .5 + (q.x - .5) * uWide;
 
   float p = uP;
   vec3 L = vec3(0.);
@@ -1230,7 +1232,7 @@ void main(){
   gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
 
   var U = {};
-  ['uS', 'uP', 'uPow', 'uF', 'uBg', 'uBlue', 'uBlue2', 'uRed', 'uStreak'].forEach(function(n){ U[n] = gl.getUniformLocation(prog, n); });
+  ['uS', 'uP', 'uPow', 'uF', 'uWide', 'uBg', 'uBlue', 'uBlue2', 'uRed', 'uStreak'].forEach(function(n){ U[n] = gl.getUniformLocation(prog, n); });
   gl.uniform3f(U.uBg, 0.031, 0.043, 0.125);      /* #080B20 — ночная синь */
   gl.uniform3f(U.uBlue, 0.16, 0.25, 1.0);        /* электрик-синий */
   gl.uniform3f(U.uBlue2, 0.45, 0.42, 1.0);       /* сине-фиолетовый */
@@ -1264,9 +1266,11 @@ void main(){
     dpr = nw / w;
     if (canvas.width !== nw || canvas.height !== nh){ canvas.width = nw; canvas.height = nh; }
     var cssFlute = Math.max(8, Math.min(24, w / 56)); /* ~56 полос по ширине на любом экране */
+    var wide = Math.max(1, Math.min(2.4, (w / h) / 1.7));
     gl.viewport(0, 0, nw, nh);
     gl.uniform2f(U.uS, nw, nh);
     gl.uniform1f(U.uF, cssFlute * dpr);
+    gl.uniform1f(U.uWide, wide);
     draw();
   }
   function adapt(now){
