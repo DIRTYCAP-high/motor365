@@ -115,6 +115,11 @@ a{color:inherit}
 .app-bg::before,.app-bg::after{content:"";position:absolute;border-radius:50%;filter:blur(56px);will-change:transform}
 .app-bg::before{width:270px;height:270px;left:-120px;top:160px;background:radial-gradient(circle,#2B3CFF 0%,rgba(43,60,255,0) 70%);opacity:.42;animation:blobDrift 16s ease-in-out infinite alternate}
 .app-bg::after{width:290px;height:290px;right:-140px;bottom:70px;background:radial-gradient(circle,#FF2746 0%,rgba(255,39,70,0) 70%);opacity:.3;animation:blobDrift2 19s ease-in-out infinite alternate}
+/* Живой фон «рифлёное стекло» (WebGL). Пока он не запустился, виден CSS-градиент выше */
+.bg-fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
+.bg-fx.on{opacity:1}
+.app-bg.has-fx{background:#070A1F}
+.app-bg.has-fx::before,.app-bg.has-fx::after{display:none}
 
 @media (min-width:560px){
   body{
