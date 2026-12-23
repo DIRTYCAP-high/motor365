@@ -40,7 +40,7 @@
 
   <header class="topbar">
     <button class="brand" type="button" data-tab="home" aria-label="На главную">
-      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>
+      <span class="brand-mark"><img class="orb-img" src="icon-tools.png" alt="" width="46" height="46" draggable="false"></span>
       <span class="brand-text">
         <span class="brand-name">МОТОР<span class="brand-365">365</span></span>
         <span class="brand-sub">Диагностика · Ремонт · ТО · ДВС</span>
@@ -394,7 +394,11 @@
   function renderProfileButton(){
     var initials = state.profile && state.profile.name ? state.profile.name.trim().charAt(0).toUpperCase() : '';
     el.profileBtn.classList.toggle('has-profile', !!initials);
-    el.profileBtn.innerHTML = initials ? esc(initials) : icon('i-user');
+    if (initials) el.profileBtn.setAttribute('data-initial', initials);
+    else el.profileBtn.removeAttribute('data-initial');
+    if (!el.profileBtn.querySelector('.orb-img')){
+      el.profileBtn.innerHTML = '<img class="orb-img" src="icon-user.png" alt="" width="48" height="48" draggable="false">';
+    }
     el.profileBtn.setAttribute('aria-label', initials ? 'Личный кабинет' : 'Профиль');
   }
 
