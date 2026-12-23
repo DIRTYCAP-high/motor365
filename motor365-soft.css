@@ -1072,6 +1072,20 @@ a{color:inherit}
   .cta-hero{padding-left:21px}
 }
 
+/* ---------- Телефон и планшет: фон просвечивает сквозь карточки всегда ----------
+   Без размытия backdrop-filter: рифлёное стекло и свет видны прямо сквозь плитки,
+   кнопки и карточки (как в первый миг появления экрана), а не превращаются
+   в сплошные цветные блоки. На компьютере размытие остаётся как было. */
+@media (max-width:959px){
+  .topbar,.contact-card,.install-card,.empty,.review,.sheet,.dialog,.booking-bar,.tabbar,
+  .cta-hero,.cta-hero .icon--lg,.cta-bar,.ticket,.ticket-check,.ticket-btn,.btn,.service-tile,
+  .tile-icon,.cat-icon,.install-icon,.empty-icon,.price-go,.history-item,.booking-layer,.icon-btn,
+  .pick-row,.day-chip,.slot,.field input,.toast{
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
