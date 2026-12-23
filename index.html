@@ -964,7 +964,10 @@
         switchTab('services');
         requestAnimationFrame(function(){
           var node = document.getElementById('cat-' + cat);
-          if (node) node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (!node) return;
+          /* Прокручиваем только внутренний контейнер .main, не трогая страницу целиком */
+          var top = node.getBoundingClientRect().top - el.main.getBoundingClientRect().top + el.main.scrollTop - 8;
+          el.main.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
         });
         return;
       }
@@ -1060,6 +1063,47 @@
       if (state.step > 1) goStep(state.step - 1);
       else closeBookingLayer();
     }
+  });
+
+  /* ---------- Экран не «уезжает» на мобильных ----------
+     Высота приложения следует за видимой областью (visualViewport): когда появляется
+     клавиатура или прячется панель браузера, пересчитывается только внутренняя область,
+     а страница целиком остаётся на месте. */
+  var desktopMQ = window.matchMedia ? window.matchMedia('(min-width:960px)') : null;
+  function isDesktopLayout(){
+    return desktopMQ ? desktopMQ.matches : window.innerWidth >= 960;
+  }
+  function syncViewportHeight(){
+    if (isDesktopLayout()){
+      document.documentElement.style.removeProperty('--app-height');
+      return;
+    }
+    var vv = window.visualViewport;
+    var h = vv ? vv.height : window.innerHeight;
+    if (h > 0) document.documentElement.style.setProperty('--app-height', Math.round(h) + 'px');
+  }
+  function resetPageScroll(){
+    if (isDesktopLayout()) return;
+    if (window.scrollY || window.scrollX){
+      window.scrollTo(0, 0);
+    }
+    if (document.documentElement.scrollTop) document.documentElement.scrollTop = 0;
+    if (document.body.scrollTop) document.body.scrollTop = 0;
+  }
+  syncViewportHeight();
+  resetPageScroll();
+  window.addEventListener('resize', function(){ syncViewportHeight(); resetPageScroll(); });
+  window.addEventListener('orientationchange', function(){
+    setTimeout(function(){ syncViewportHeight(); resetPageScroll(); }, 260);
+  });
+  window.addEventListener('load', function(){ syncViewportHeight(); resetPageScroll(); });
+  window.addEventListener('scroll', resetPageScroll, { passive: true });
+  if (window.visualViewport){
+    window.visualViewport.addEventListener('resize', function(){ syncViewportHeight(); resetPageScroll(); });
+  }
+  /* После ввода в полях (клавиатура закрылась) возвращаем экран на место */
+  document.addEventListener('focusout', function(){
+    setTimeout(function(){ syncViewportHeight(); resetPageScroll(); }, 80);
   });
 
   renderAll();
