@@ -83,6 +83,18 @@ a{color:inherit}
 }
 @keyframes blobDrift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(26px,-20px,0) scale(1.14)}}
 @keyframes blobDrift2{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-32px,18px,0) scale(1.1)}}
+/* Стеклянные шары-иконки: лёгкий перелив оттенка (синий → сиреневый → лазурный) и блик по поверхности */
+@keyframes orbGlow{
+  0%,100%{filter:hue-rotate(0deg) saturate(1.04) brightness(1) drop-shadow(0 4px 10px rgba(4,8,36,.5)) drop-shadow(0 0 10px rgba(84,116,255,.42))}
+  33%{filter:hue-rotate(18deg) saturate(1.2) brightness(1.06) drop-shadow(0 4px 12px rgba(4,8,36,.5)) drop-shadow(0 0 15px rgba(120,96,255,.62))}
+  66%{filter:hue-rotate(-12deg) saturate(1.14) brightness(1.03) drop-shadow(0 4px 10px rgba(4,8,36,.5)) drop-shadow(0 0 13px rgba(86,190,255,.5))}
+}
+@keyframes orbShine{
+  0%,56%{background-position:140% 0;opacity:0}
+  63%{opacity:.95}
+  82%{opacity:.6}
+  100%{background-position:-45% 0;opacity:0}
+}
 
 /* ---------- Каркас ---------- */
 .app{
@@ -167,53 +179,91 @@ a{color:inherit}
   position:relative;
   width:46px;
   height:46px;
-  border-radius:17px;
+  border-radius:50%;
   flex:none;
   display:grid;
   place-items:center;
-  color:#DCE4FF;
-  background:linear-gradient(145deg,rgba(86,110,255,.32),rgba(28,34,190,.16));
-  border:1px solid rgba(160,180,255,.34);
-  box-shadow:0 8px 22px rgba(30,45,230,.26),inset 0 1px 0 rgba(210,220,255,.28),0 0 18px rgba(50,72,255,.2);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-  transition:transform .24s var(--ease),box-shadow .3s ease,background .3s ease,border-color .3s ease;
+  background:none;
+  border:0;
+  transition:transform .24s var(--ease),box-shadow .3s ease;
 }
-.brand-mark .icon{width:22px;height:22px;stroke-width:1.85;filter:drop-shadow(0 0 6px rgba(120,145,255,.75))}
-.brand:active .brand-mark{transform:scale(.95)}
+.orb-img{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:contain;
+  pointer-events:none;
+  -webkit-user-drag:none;
+  user-select:none;
+  filter:drop-shadow(0 4px 10px rgba(4,8,36,.5)) drop-shadow(0 0 10px rgba(84,116,255,.42));
+  animation:orbGlow 8s ease-in-out infinite;
+  transition:transform .24s var(--ease);
+}
+/* блик, пробегающий по стеклянному шару */
+.brand-mark::before,.profile-btn::before{
+  content:"";
+  position:absolute;
+  inset:9%;
+  border-radius:50%;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.66) 47%,rgba(210,230,255,.42) 52%,transparent 63%);
+  background-size:260% 260%;
+  background-position:140% 0;
+  mix-blend-mode:screen;
+  opacity:0;
+  animation:orbShine 7.5s ease-in-out infinite;
+}
+.profile-btn::before{animation-delay:2.8s}
+.brand:active .brand-mark{transform:scale(.93);box-shadow:0 0 0 2px rgba(160,185,255,.42),0 0 26px rgba(96,128,255,.65)}
+.brand:active .orb-img{transform:scale(.96)}
 .brand-text{display:block;min-width:0}
 .brand-name{display:block;font-weight:800;font-size:19px;letter-spacing:-.025em;line-height:1;color:#F5F7FF}
 .brand-365{color:var(--red-bright);text-shadow:0 0 12px rgba(255,50,80,.75),0 0 26px rgba(255,40,70,.4)}
 .brand-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.2;white-space:nowrap}
 .profile-btn{
   position:relative;
-  overflow:hidden;
   width:48px;
   height:48px;
   border-radius:50%;
   flex:none;
-  border:1px solid rgba(160,180,255,.26);
-  background:radial-gradient(circle at 30% 25%,rgba(120,145,255,.2),rgba(40,56,220,.1));
-  color:#C9D4FF;
+  border:0;
+  padding:0;
+  background:none;
+  color:#fff;
   display:grid;
   place-items:center;
-  font-weight:750;
-  font-size:17px;
-  box-shadow:0 6px 18px rgba(2,4,16,.35),inset 0 1px 0 rgba(210,220,255,.2);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-  transition:transform .22s var(--ease),background .28s ease,box-shadow .28s ease,border-color .28s ease;
+  transition:transform .22s var(--ease),box-shadow .3s ease;
 }
-.profile-btn.has-profile{
+.profile-btn .orb-img{animation-delay:-3.2s}
+.profile-btn.has-profile{color:#fff}
+/* бейдж с первой буквой имени, когда профиль заполнен */
+.profile-btn.has-profile::after{
+  content:attr(data-initial);
+  position:absolute;
+  right:-3px;
+  bottom:-3px;
+  z-index:3;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:10.5px;
+  line-height:1;
   color:#fff;
-  background-image:var(--flow-glass);
-  background-size:220% 220%;
-  border-color:rgba(170,190,255,.4);
-  box-shadow:0 8px 22px rgba(30,45,230,.34),inset 0 1px 0 rgba(220,230,255,.3),0 0 18px rgba(56,82,255,.2);
-  animation:flowBg 6s ease-in-out infinite alternate;
-  text-shadow:0 1px 8px rgba(8,12,70,.4);
+  background-image:var(--flow-blue);
+  background-size:200% 200%;
+  border:2px solid #0B1030;
+  box-shadow:0 2px 8px rgba(4,8,36,.5),0 0 10px rgba(70,100,255,.45);
+  text-shadow:0 1px 4px rgba(8,12,70,.5);
+  pointer-events:none;
+  animation:flowBg 5s ease-in-out infinite alternate;
 }
-.profile-btn:active{transform:scale(.94)}
+.profile-btn:active{transform:scale(.93);box-shadow:0 0 0 2px rgba(160,185,255,.42),0 0 26px rgba(96,128,255,.65)}
+.profile-btn:active .orb-img{transform:scale(.96)}
 
 /* ---------- Контент ---------- */
 .main{
@@ -821,10 +871,10 @@ a{color:inherit}
 /* ---------- Плавные состояния для мыши ---------- */
 @media (hover:hover){
   .link-btn:hover{color:#fff;text-shadow:0 0 12px rgba(120,150,255,.6)}
-  .brand:hover .brand-mark{transform:translateY(-1px);border-color:rgba(190,208,255,.5);background:linear-gradient(145deg,rgba(96,122,255,.4),rgba(40,50,220,.2));box-shadow:0 10px 26px rgba(30,45,230,.36),inset 0 1px 0 rgba(220,230,255,.34),0 0 24px rgba(60,88,255,.36)}
+  .brand:hover .brand-mark{transform:translateY(-2px) scale(1.05);box-shadow:0 0 0 1px rgba(180,200,255,.36),0 8px 24px rgba(44,70,255,.45)}
   .cta-hero:hover{transform:translateY(-2px);filter:saturate(1.08) brightness(1.06);box-shadow:0 24px 48px rgba(24,38,220,.5),0 0 34px rgba(64,92,255,.34),inset 0 1px 0 rgba(220,235,255,.4)}
-  .profile-btn:hover:not(.has-profile){transform:translateY(-1px);background:radial-gradient(circle at 30% 25%,rgba(130,155,255,.3),rgba(50,68,240,.16));border-color:rgba(180,200,255,.44);box-shadow:0 9px 22px rgba(2,4,16,.4),0 0 18px rgba(60,88,255,.3),inset 0 1px 0 rgba(220,230,255,.3)}
-  .profile-btn.has-profile:hover{filter:brightness(1.12) saturate(1.08);box-shadow:0 10px 26px rgba(30,45,230,.44),0 0 24px rgba(64,92,255,.34),inset 0 1px 0 rgba(220,235,255,.36)}
+  .profile-btn:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 0 0 1px rgba(180,200,255,.36),0 8px 24px rgba(44,70,255,.45)}
+  .profile-btn:hover .orb-img,.brand:hover .orb-img{animation-duration:4.5s}
   .service-tile:hover{transform:translateY(-3px);background-image:linear-gradient(145deg,rgba(40,56,140,.55),rgba(16,22,66,.42));border-color:rgba(160,182,255,.34);box-shadow:0 20px 42px rgba(2,4,16,.5),0 0 26px rgba(56,82,255,.22),inset 0 1px 0 rgba(210,225,255,.24)}
   .service-tile:hover::after{transform:translateX(260%) skewX(-18deg);opacity:1}
   .service-tile:hover .tile-icon{transform:scale(1.06);border-color:rgba(190,208,255,.5);box-shadow:0 8px 20px rgba(10,16,80,.4),inset 0 1px 0 rgba(220,230,255,.32),0 0 20px rgba(70,98,255,.4)}
@@ -860,8 +910,7 @@ a{color:inherit}
   /* Шапка */
   .topbar{position:sticky;top:16px;z-index:40;width:calc(100% - 48px);max-width:1280px;margin:16px auto 0;padding:12px 16px 12px 14px;border-radius:30px}
   .brand{gap:14px;min-height:54px}
-  .brand-mark{width:54px;height:54px;border-radius:19px}
-  .brand-mark .icon{width:26px;height:26px}
+  .brand-mark{width:54px;height:54px;border-radius:50%}
   .brand-name{font-size:25px}
   .brand-sub{font-size:13px;margin-top:6px}
   .profile-btn{width:54px;height:54px;font-size:19px}
