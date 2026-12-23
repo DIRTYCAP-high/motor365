@@ -1,0 +1,20 @@
+{
+  "name": "МОТОР365 — запись онлайн",
+  "short_name": "МОТОР365",
+  "description": "Запись в автосервис МОТОР365: диагностика, ремонт, ТО, ремонт ДВС, уход и запчасти.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070A1B",
+  "theme_color": "#070A1B",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
