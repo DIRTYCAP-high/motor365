@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070A1B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="МОТОР365">
+<title>МОТОР365 — запись онлайн</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="motor365-soft.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1 2.7-2.5z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 9V7h6v2h2l3 3v4h-3v2H8v-2h2v-4H8z"/><path d="M5 11H3v3h2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.8 4.2-2.3 1.7a14 14 0 0 0 5.6 5.6l1.7-2.3L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 6.5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5V21l-7-4.3L5 21V5.5A1.5 1.5 0 0 1 6.5 4z"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="app-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="brand" type="button" data-tab="home" aria-label="На главную">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">МОТОР<span class="brand-365">365</span></span>
+        <span class="brand-sub">Диагностика · Ремонт · ТО · ДВС</span>
+      </span>
+    </button>
+    <button class="profile-btn" id="profileBtn" type="button" data-action="open-profile" aria-label="Профиль"></button>
+  </header>
+
+  <main class="main" id="main">
+    <section class="view" id="view-home" aria-label="Главная"></section>
+    <section class="view hidden" id="view-services" aria-label="Услуги"></section>
+    <section class="view hidden" id="view-bookings" aria-label="Мои записи"></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Основная навигация">
+    <button class="tab-btn" type="button" data-tab="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Главная</span></button>
+    <button class="tab-btn" type="button" data-tab="services"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Услуги</span></button>
+    <button class="tab-btn" type="button" data-tab="bookings"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span>Записи</span></button>
+  </nav>
+
+  <!-- Экран записи -->
+  <div class="booking-layer hidden" id="bookingLayer" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="booking-top">
+      <button class="icon-btn" type="button" data-action="booking-back" aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+      <div class="progress" id="bookingProgress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <span class="booking-top-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="booking-scroll" id="bookingContent"></div>
+    <div class="booking-bar" id="bookingBar"></div>
+  </div>
+
+  <!-- Личный кабинет -->
+  <div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
+  <aside class="sheet" id="profileSheet" aria-labelledby="profileTitle" aria-hidden="true">
+    <div id="profileBody"></div>
+  </aside>
+
+  <!-- Диалог подтверждения -->
+  <div class="dialog-backdrop hidden" id="dialogBackdrop">
+    <div class="dialog" id="dialog" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var CONFIG = {
+    name: 'МОТОР365',
+    phoneDisplay: '+7 900 000-00-00',
+    phoneHref: 'tel:+79000000000',
+    address: 'Москва, ул. Автозаводская, 12',
+    hours: 'Пн–Сб, 09:00–20:00',
+    mapUrl: 'https://yandex.ru/maps/?rtext=~' + encodeURIComponent('Москва, ул. Автозаводская, 12') + '&rtt=auto'
+  };
+
+  var CATEGORIES = [
+    { id: 'diag', title: 'Диагностика', icon: 'i-diag', items: [
+      { id: 'd1', name: 'Компьютерная диагностика', price: 1500 },
+      { id: 'd2', name: 'Диагностика ходовой', price: 1000 },
+      { id: 'd3', name: 'Диагностика двигателя', price: 1500 }
+    ]},
+    { id: 'to', title: 'ТО', icon: 'i-drop', items: [
+      { id: 't1', name: 'Замена масла и масляного фильтра', price: 3500 },
+      { id: 't2', name: 'ТО по регламенту', price: 5500 },
+      { id: 't3', name: 'Замена тормозной жидкости', price: 2000 }
+    ]},
+    { id: 'repair', title: 'Ремонт', icon: 'i-wrench', items: [
+      { id: 'r1', name: 'Замена тормозных колодок', price: 1800 },
+      { id: 'r2', name: 'Ремонт подвески', price: 3000 },
+      { id: 'r3', name: 'Замена ремня ГРМ', price: 6000 }
+    ]},
+    { id: 'engine', title: 'Ремонт ДВС', icon: 'i-engine', items: [
+      { id: 'e1', name: 'Устранение течи масла', price: 2500 },
+      { id: 'e2', name: 'Замена прокладки ГБЦ', price: 8000 },
+      { id: 'e3', name: 'Капитальный ремонт двигателя', price: 40000 }
+    ]},
+    { id: 'care', title: 'Уход за автомобилем', icon: 'i-spark', items: [
+      { id: 'c1', name: 'Химчистка салона', price: 5000 },
+      { id: 'c2', name: 'Полировка кузова', price: 8000 },
+      { id: 'c3', name: 'Мойка и пылесос', price: 900 }
+    ]},
+    { id: 'parts', title: 'Запчасти', icon: 'i-box', items: [
+      { id: 'p1', name: 'Подбор запчастей и доставка', price: null },
+      { id: 'p2', name: 'Запчасти в наличии и под заказ', price: null }
+    ]}
+  ];
+
+  var ALL_SERVICES = {};
+  CATEGORIES.forEach(function(c){
+    c.items.forEach(function(it){
+      it.cat = c.id;
+      ALL_SERVICES[it.id] = it;
+    });
+  });
+
+  var SLOT_TIMES = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+  var WEEKDAYS = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+  var MONTHS_SHORT = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  var MONTHS_FULL = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+
+  var STORAGE = {
+    profile: 'as_profile_v1',
+    bookings: 'as_bookings_v1',
+    os: 'as_os_v1'
+  };
+
+  var INSTALL_STEPS = {
+    pc: [
+      'Нажмите Ctrl + D (Windows) или ⌘ + D (Mac). Можно просто нажать звёздочку в адресной строке браузера.',
+      'Выберите папку — например, «Панель закладок», — и нажмите «Готово» или «Сохранить».',
+      'Готово! Открывайте МОТОР365 из закладок в один клик и записывайтесь.'
+    ],
+    ios: [
+      'Нажмите «Поделиться» в Safari — квадрат со стрелкой вверх.',
+      'Выберите «На экран „Домой“».',
+      'Нажмите «Добавить» — иконка появится на экране.'
+    ],
+    android: [
+      'Откройте меню браузера — три точки в углу.',
+      'Выберите «Установить приложение» или «Добавить на главный экран».',
+      'Подтвердите — иконка появится на экране.'
+    ]
+  };
+
+  var INSTALL_META = {
+    pc: { icon: 'i-bookmark', title: 'Сохраните сайт в закладки', sub: 'Чтобы записываться в один клик с компьютера' },
+    ios: { icon: 'i-share', title: 'Добавьте на главный экран', sub: 'Чтобы записываться в один тап' },
+    android: { icon: 'i-share', title: 'Добавьте на главный экран', sub: 'Чтобы записываться в один тап' }
+  };
+
+  function readJSON(key, fallback){
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function writeJSON(key, value){
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function detectOS(){
+    try {
+      var saved = localStorage.getItem(STORAGE.os);
+      if (saved === 'ios' || saved === 'android' || saved === 'pc') return saved;
+    } catch (e) {}
+    var ua = navigator.userAgent || '';
+    if (/Android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    if (/Windows|Macintosh|Mac OS X|Linux|CrOS/i.test(ua) && !/Mobile/i.test(ua)) return 'pc';
+    return 'ios';
+  }
+  if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-pc');
+
+  var state = {
+    view: 'home',
+    profile: readJSON(STORAGE.profile, null),
+    bookings: readJSON(STORAGE.bookings, []) || [],
+    selected: [],
+    selectedDay: null,
+    selectedTime: null,
+    editingId: null,
+    step: 1,
+    form: { name: '', phone: '', car: '' },
+    os: detectOS(),
+    layerOpen: false
+  };
+
+  var $ = function(sel){ return document.querySelector(sel); };
+  var el = {
+    main: $('#main'),
+    home: $('#view-home'),
+    services: $('#view-services'),
+    bookings: $('#view-bookings'),
+    tabbar: $('#tabbar'),
+    profileBtn: $('#profileBtn'),
+    bookingLayer: $('#bookingLayer'),
+    bookingScroll: $('#bookingContent'),
+    bookingBar: $('#bookingBar'),
+    bookingProgress: $('#bookingProgress'),
+    sheetBackdrop: $('#sheetBackdrop'),
+    profileSheet: $('#profileSheet'),
+    profileBody: $('#profileBody'),
+    dialogBackdrop: $('#dialogBackdrop'),
+    dialog: $('#dialog'),
+    toast: $('#toast')
+  };
+
+  var dialogAction = null;
+  var toastTimer = null;
+  var bookingCloseTimer = null;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function icon(name, cls){
+    return '<svg class="icon' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#' + name + '"/></svg>';
+  }
+  function plural(n, one, few, many){
+    var n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+    return many;
+  }
+  function fmtPrice(n){
+    return Number(n).toLocaleString('ru-RU') + ' ₽';
+  }
+  function priceText(it){
+    return it.price == null ? 'по запросу' : 'от ' + fmtPrice(it.price);
+  }
+  function findService(id){ return ALL_SERVICES[id]; }
+
+  function dateKey(d){
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var dd = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + dd;
+  }
+  function parseDateKey(key){
+    var p = key.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2], 12, 0, 0, 0);
+  }
+  function dayDiff(key){
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0, 0);
+    var target = parseDateKey(key);
+    return Math.round((target - today) / 86400000);
+  }
+  function dayTopLabel(key){
+    var diff = dayDiff(key);
+    if (diff === 0) return 'Сегодня';
+    if (diff === 1) return 'Завтра';
+    return WEEKDAYS[parseDateKey(key).getDay()];
+  }
+  function dayBottomLabel(key){
+    var d = parseDateKey(key);
+    return d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()];
+  }
+  function bookingDateLabel(key){
+    var diff = dayDiff(key);
+    if (diff === 0) return 'Сегодня';
+    if (diff === 1) return 'Завтра';
+    var d = parseDateKey(key);
+    return d.getDate() + ' ' + MONTHS_FULL[d.getMonth()];
+  }
+
+  function getWorkingDays(count){
+    var arr = [];
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    while (arr.length < count){
+      if (d.getDay() !== 0) arr.push(new Date(d));
+      d.setDate(d.getDate() + 1);
+    }
+    return arr;
+  }
+  function slotBusy(date, time, idx){
+    var now = new Date();
+    if (dateKey(date) === dateKey(now)){
+      var hm = time.split(':').map(Number);
+      if (hm[0] * 60 + hm[1] <= now.getHours() * 60 + now.getMinutes() + 45) return true;
+    }
+    if ((date.getDate() * 5 + date.getMonth() * 3 + idx * 3) % 7 === 0) return true;
+    for (var i = 0; i < state.bookings.length; i++){
+      var b = state.bookings[i];
+      if (b.status === 'confirmed' && b.date === dateKey(date) && b.time === time && b.id !== state.editingId) return true;
+    }
+    return false;
+  }
+  function dayHasFree(key){
+    var d = parseDateKey(key);
+    for (var i = 0; i < SLOT_TIMES.length; i++){
+      if (!slotBusy(d, SLOT_TIMES[i], i)) return true;
+    }
+    return false;
+  }
+  function firstFreeDay(){
+    var days = getWorkingDays(12);
+    for (var i = 0; i < days.length; i++){
+      if (dayHasFree(dateKey(days[i]))) return dateKey(days[i]);
+    }
+    return dateKey(days[0]);
+  }
+  function ensureSelectedDay(){
+    var days = getWorkingDays(12);
+    var exists = false;
+    if (state.selectedDay){
+      for (var i = 0; i < days.length; i++){
+        if (dateKey(days[i]) === state.selectedDay) { exists = true; break; }
+      }
+    }
+    if (!exists || !dayHasFree(state.selectedDay)) state.selectedDay = firstFreeDay();
+    if (state.selectedTime){
+      var d = parseDateKey(state.selectedDay);
+      var idx = SLOT_TIMES.indexOf(state.selectedTime);
+      if (idx === -1 || slotBusy(d, state.selectedTime, idx)) state.selectedTime = null;
+    }
+  }
+
+  function totalInfo(ids){
+    var items = [], sum = 0, hasRequest = false;
+    ids.forEach(function(id){
+      var it = findService(id);
+      if (!it) return;
+      items.push(it);
+      if (it.price == null) hasRequest = true;
+      else sum += it.price;
+    });
+    var text;
+    if (sum === 0 && hasRequest) text = 'по запросу';
+    else if (hasRequest) text = 'от ' + fmtPrice(sum) + ' + запчасти по запросу';
+    else text = 'от ' + fmtPrice(sum);
+    return { items: items, sum: sum, hasRequest: hasRequest, text: text };
+  }
+
+  function getActiveBookings(){
+    return state.bookings.filter(function(b){ return b.status === 'confirmed'; })
+      .sort(function(a, b){ return (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time); });
+  }
+  function getHistoryBookings(){
+    return state.bookings.filter(function(b){ return b.status !== 'confirmed'; })
+      .sort(function(a, b){ return (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time); });
+  }
+  function saveProfile(p){
+    state.profile = p;
+    writeJSON(STORAGE.profile, p);
+  }
+  function saveBookings(){
+    writeJSON(STORAGE.bookings, state.bookings);
+  }
+
+  /* ---------- форматирование телефона ---------- */
+  function formatPhone(value){
+    var d = String(value || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.charAt(0) === '8') d = '7' + d.slice(1);
+    if (d.charAt(0) !== '7') d = '7' + d;
+    d = d.slice(0, 11);
+    var res = '+7';
+    if (d.length > 1) res += ' (' + d.slice(1, 4);
+    if (d.length >= 5) res += ') ' + d.slice(4, 7);
+    if (d.length >= 8) res += '-' + d.slice(7, 9);
+    if (d.length >= 10) res += '-' + d.slice(9, 11);
+    return res;
+  }
+
+  /* ---------- отрисовка ---------- */
+  function renderProfileButton(){
+    var initials = state.profile && state.profile.name ? state.profile.name.trim().charAt(0).toUpperCase() : '';
+    el.profileBtn.classList.toggle('has-profile', !!initials);
+    el.profileBtn.innerHTML = initials ? esc(initials) : icon('i-user');
+    el.profileBtn.setAttribute('aria-label', initials ? 'Личный кабинет' : 'Профиль');
+  }
+
+  function renderTabs(){
+    var btns = el.tabbar.querySelectorAll('[data-tab]');
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-tab') === state.view;
+      btns[i].classList.toggle('on', on);
+      if (on) btns[i].setAttribute('aria-current', 'page');
+      else btns[i].removeAttribute('aria-current');
+    }
+  }
+
+  function ticketHTML(b){
+    var total = totalInfo(b.services);
+    var lines = total.items.map(function(it){
+      return '<li><span>' + esc(it.name) + '</span><span>' + (it.price == null ? 'по запросу' : fmtPrice(it.price)) + '</span></li>';
+    }).join('');
+    return '<article class="ticket" aria-label="Ваша запись">' +
+      '<div class="ticket-status"><span class="ticket-check">' + icon('i-check') + '</span>Запись подтверждена</div>' +
+      '<div class="ticket-when">' +
+        '<span class="ticket-day">' + bookingDateLabel(b.date) + '</span>' +
+        '<strong class="ticket-time">' + esc(b.time) + '</strong>' +
+        (b.car ? '<span class="ticket-car">' + esc(b.car) + '</span>' : '') +
+      '</div>' +
+      '<ul class="ticket-list">' + lines + '</ul>' +
+      '<div class="ticket-total"><span>Примерно</span><strong>' + total.text + '</strong></div>' +
+      '<div class="ticket-addr">' + icon('i-pin') + '<span>' + esc(CONFIG.address) + '</span></div>' +
+      '<div class="ticket-actions">' +
+        '<button class="ticket-btn ticket-btn--solid" type="button" data-action="reschedule" data-id="' + esc(b.id) + '">Перенести</button>' +
+        '<button class="ticket-btn" type="button" data-action="cancel" data-id="' + esc(b.id) + '">Отменить</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function servicesGridHTML(){
+    var tiles = CATEGORIES.map(function(c){
+      var prices = c.items.filter(function(i){ return i.price != null; }).map(function(i){ return i.price; });
+      var min = prices.length ? Math.min.apply(null, prices) : null;
+      var label = min == null ? 'по запросу' : 'от ' + fmtPrice(min);
+      return '<button class="service-tile" type="button" data-action="open-category" data-cat="' + c.id + '">' +
+        '<span class="tile-icon">' + icon(c.icon) + '</span>' +
+        '<span class="tile-title">' + esc(c.title) + '</span>' +
+        '<span class="tile-price">' + label + '</span>' +
+      '</button>';
+    }).join('');
+    return '<section class="section">' +
+      '<div class="section-head"><h2>Услуги</h2><button class="link-btn" type="button" data-action="go-services">Все цены</button></div>' +
+      '<div class="service-grid">' + tiles + '</div>' +
+    '</section>';
+  }
+
+  function contactsHTML(){
+    return '<section class="section contacts">' +
+      '<h2>Контакты</h2>' +
+      '<div class="contact-card">' +
+        '<p class="contact-address">' + esc(CONFIG.address) + '</p>' +
+        '<p class="contact-hours">' + esc(CONFIG.hours) + '</p>' +
+        '<a class="contact-phone" href="' + CONFIG.phoneHref + '">' + esc(CONFIG.phoneDisplay) + '</a>' +
+        '<div class="contact-actions">' +
+          '<a class="btn btn-blue" href="' + CONFIG.mapUrl + '" target="_blank" rel="noopener">' + icon('i-pin') + 'Карта</a>' +
+          '<a class="btn btn-outline" href="' + CONFIG.phoneHref + '">' + icon('i-phone') + 'Позвонить</a>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function installStepsHTML(os){
+    var steps = INSTALL_STEPS[os] || INSTALL_STEPS.ios;
+    return steps.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+  }
+
+  function installTabHTML(os, label){
+    var on = state.os === os;
+    return '<button type="button" class="os-btn' + (os === 'pc' ? ' os-btn--pc' : '') + (on ? ' on' : '') + '" data-os="' + os + '" role="tab" aria-selected="' + on + '">' + label + '</button>';
+  }
+
+  function installHTML(){
+    var meta = INSTALL_META[state.os] || INSTALL_META.ios;
+    var withProfile = !!(state.profile || getActiveBookings().length);
+    return '<section class="section install' + (withProfile ? '' : ' install--pc-only') + '" aria-labelledby="installTitle">' +
+      '<div class="install-card">' +
+        '<div class="install-icon">' + icon(meta.icon) + '</div>' +
+        '<h2 id="installTitle">' + esc(meta.title) + '</h2>' +
+        '<p class="install-sub">' + esc(meta.sub) + '</p>' +
+        '<div class="os-switch" role="tablist" aria-label="Куда сохранить">' +
+          installTabHTML('pc', 'Компьютер') +
+          installTabHTML('ios', 'iPhone') +
+          installTabHTML('android', 'Android') +
+        '</div>' +
+        '<ol class="install-steps">' + installStepsHTML(state.os) + '</ol>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderHome(){
+    var active = getActiveBookings();
+    var primary = '';
+    if (state.profile){
+      primary += '<div class="hello"><span>Привет, ' + esc(state.profile.name) + '</span><small>' + esc(state.profile.car || state.profile.phone || '') + '</small></div>';
+    }
+    if (active.length){
+      primary += active.map(ticketHTML).join('');
+    } else {
+      primary += '<button class="cta-hero" type="button" data-action="start-booking"><span>Записаться</span>' + icon('i-arrow-right', 'icon--lg') + '</button>' +
+        '<p class="cta-note">Выберите услугу, день и время — это займёт меньше минуты</p>';
+    }
+    primary += servicesGridHTML();
+    /* На компьютере блок установки виден всегда (с инструкцией «в закладки»), на телефоне — как раньше, после первой записи */
+    var side = contactsHTML() + installHTML();
+    el.home.innerHTML = '<div class="home-grid"><div class="home-primary">' + primary + '</div><aside class="home-side">' + side + '</aside></div>';
+  }
+
+  function renderServices(){
+    var html = '<h1 class="page-title">Услуги и цены</h1>' +
+      '<p class="page-lead">Нажмите на услугу, чтобы сразу выбрать время. Цены «от» — точная стоимость после осмотра.</p>';
+    CATEGORIES.forEach(function(c){
+      html += '<section class="cat" id="cat-' + c.id + '">' +
+        '<div class="cat-head"><span class="cat-icon">' + icon(c.icon) + '</span><h2>' + esc(c.title) + '</h2></div>' +
+        '<div class="price-list">' +
+          c.items.map(function(it){
+            return '<button type="button" class="price-row" data-action="book-service" data-service="' + it.id + '">' +
+              '<span class="price-name">' + esc(it.name) + '</span>' +
+              '<span class="price-dots" aria-hidden="true"></span>' +
+              '<span class="price-val">' + priceText(it) + '</span>' +
+              '<span class="price-go">' + icon('i-arrow-right') + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+      '</section>';
+    });
+    el.services.innerHTML = html;
+  }
+
+  function renderBookings(){
+    var active = getActiveBookings();
+    var history = getHistoryBookings();
+    var html = '<h1 class="page-title">Мои записи</h1>';
+    if (active.length){
+      html += '<div class="booking-stack">' + active.map(ticketHTML).join('') + '</div>';
+    } else {
+      html += '<div class="empty">' +
+        '<div class="empty-icon">' + icon('i-cal', 'icon--lg') + '</div>' +
+        '<h2>Пока нет записей</h2>' +
+        '<p>Выберите услугу и удобное время — запись появится здесь.</p>' +
+        '<button class="cta-hero" type="button" data-action="start-booking"><span>Записаться</span>' + icon('i-arrow-right', 'icon--lg') + '</button>' +
+      '</div>';
+    }
+    if (history.length){
+      html += '<section class="section history"><h2>История</h2>' +
+        history.map(function(b){
+          var names = b.services.map(function(id){ var it = findService(id); return it ? it.name : ''; }).filter(Boolean).join(', ');
+          return '<div class="history-item">' +
+            '<div><strong>' + bookingDateLabel(b.date) + ', ' + esc(b.time) + '</strong><span class="history-name">' + esc(names) + '</span></div>' +
+            '<span class="history-chip">Отменена</span>' +
+          '</div>';
+        }).join('') +
+      '</section>';
+    }
+    el.bookings.innerHTML = html;
+  }
+
+  function renderAll(){
+    renderProfileButton();
+    el.home.classList.toggle('hidden', state.view !== 'home');
+    el.services.classList.toggle('hidden', state.view !== 'services');
+    el.bookings.classList.toggle('hidden', state.view !== 'bookings');
+    if (state.view === 'home') renderHome();
+    else if (state.view === 'services') renderServices();
+    else renderBookings();
+    renderTabs();
+  }
+
+  function switchTab(tab){
+    if (state.layerOpen) return;
+    state.view = tab;
+    renderAll();
+    el.main.scrollTop = 0;
+  }
+
+  function showToast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- запись ---------- */
+  function barHTML(){
+    var t = totalInfo(state.selected);
+    if (state.step === 1){
+      var n = state.selected.length;
+      var left = n ? 'Выбрано: ' + n + ' ' + plural(n, 'услуга', 'услуги', 'услуг') : 'Ничего не выбрано';
+      return '<div class="bar-summary"><span>' + left + '</span><strong>' + (n ? t.text : '—') + '</strong></div>' +
+        '<button class="cta-bar" type="button" data-action="booking-next"' + (n ? '' : ' disabled') + '>Далее</button>';
+    }
+    if (state.step === 2){
+      var n2 = state.selected.length;
+      var left2 = 'Выбрано: ' + n2 + ' ' + plural(n2, 'услуга', 'услуги', 'услуг');
+      return '<div class="bar-summary"><span>' + left2 + '</span><strong>' + t.text + '</strong></div>' +
+        '<button class="cta-bar" type="button" data-action="booking-next"' + (state.selectedTime ? '' : ' disabled') + '>Далее</button>';
+    }
+    if (state.step === 3){
+      return '<button class="cta-bar" type="button" data-action="booking-next">Далее</button>';
+    }
+    return '<div class="bar-summary"><span>Итого примерно</span><strong>' + t.text + '</strong></div>' +
+      '<button class="cta-bar" type="button" data-action="booking-next">Подтверждаю</button>';
+  }
+  function updateBookingBar(){
+    el.bookingBar.innerHTML = barHTML();
+  }
+
+  function renderBooking(){
+    var segs = el.bookingProgress.querySelectorAll('span');
+    for (var i = 0; i < segs.length; i++){
+      segs[i].classList.toggle('done', i < state.step);
+    }
+    var html = '';
+    if (state.step === 1){
+      html = '<h1 class="step-title" id="bookingTitle">Что делаем?</h1>' +
+        '<p class="step-lead">Можно выбрать одну или несколько услуг</p>';
+      CATEGORIES.forEach(function(c){
+        html += '<h3 class="pick-cat">' + esc(c.title) + '</h3><div class="pick-list">';
+        c.items.forEach(function(it){
+          var on = state.selected.indexOf(it.id) !== -1;
+          html += '<button type="button" class="pick-row' + (on ? ' on' : '') + '" data-pick="' + it.id + '" aria-pressed="' + on + '">' +
+            '<span class="pick-box">' + icon('i-check') + '</span>' +
+            '<span class="pick-name">' + esc(it.name) + '</span>' +
+            '<span class="pick-price">' + priceText(it) + '</span>' +
+          '</button>';
+        });
+        html += '</div>';
+      });
+    } else if (state.step === 2){
+      ensureSelectedDay();
+      var days = getWorkingDays(12).map(function(d){
+        var key = dateKey(d);
+        var on = key === state.selectedDay;
+        return '<button type="button" class="day-chip' + (on ? ' on' : '') + '" data-day="' + key + '" role="tab" aria-pressed="' + on + '">' +
+          '<span class="day-top">' + dayTopLabel(key) + '</span>' +
+          '<span class="day-bottom">' + dayBottomLabel(key) + '</span>' +
+        '</button>';
+      }).join('');
+      var selDate = parseDateKey(state.selectedDay);
+      var slots = SLOT_TIMES.map(function(t, idx){
+        var busy = slotBusy(selDate, t, idx);
+        var on = t === state.selectedTime && !busy;
+        return '<button type="button" class="slot' + (on ? ' on' : '') + '" data-slot="' + t + '"' + (busy ? ' disabled' : '') + ' aria-pressed="' + on + '">' + t + '</button>';
+      }).join('');
+      html = '<h1 class="step-title" id="bookingTitle">Когда удобно?</h1>' +
+        '<p class="step-lead">Выберите день и свободное время</p>' +
+        '<div class="days" role="tablist" aria-label="Дни">' + days + '</div>' +
+        '<div class="slots">' + slots + '</div>' +
+        '<p class="slots-hint">Занятые окошки отмечены и недоступны</p>';
+    } else if (state.step === 3){
+      var f = state.form;
+      html = '<h1 class="step-title" id="bookingTitle">Ваши данные</h1>' +
+        '<p class="step-lead">Имя, телефон и автомобиль. Автомобиль можно написать как удобно — марку, модель или номер.</p>' +
+        '<form id="detailsForm" novalidate>' +
+          '<label class="field">Имя<input id="fieldName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" value="' + esc(f.name) + '"></label>' +
+          '<label class="field">Телефон<input id="fieldPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" value="' + esc(f.phone) + '"></label>' +
+          '<label class="field">Автомобиль<input id="fieldCar" name="car" type="text" autocomplete="off" placeholder="Например: Kia Rio или А123ВС 77" value="' + esc(f.car) + '"></label>' +
+          '<p class="form-error hidden" id="formError" role="alert"></p>' +
+          '<p class="privacy-note">Эти данные сохранятся на этом устройстве и подставятся в следующий раз.</p>' +
+        '</form>';
+    } else {
+      var t = totalInfo(state.selected);
+      var f2 = state.form;
+      var lines = t.items.map(function(it){
+        return '<li><span>' + esc(it.name) + '</span><span>' + (it.price == null ? 'по запросу' : fmtPrice(it.price)) + '</span></li>';
+      }).join('');
+      html = '<h1 class="step-title" id="bookingTitle">Проверьте запись</h1>' +
+        '<p class="step-lead">Всё верно? Нажмите «Подтверждаю» — запись сразу появится на главной.</p>' +
+        '<div class="review">' +
+          '<div class="review-when"><span>' + bookingDateLabel(state.selectedDay) + '</span><strong>' + esc(state.selectedTime) + '</strong></div>' +
+          '<ul class="review-lines">' + lines + '</ul>' +
+          '<div class="review-total"><span>Примерно</span><strong>' + t.text + '</strong></div>' +
+          '<dl class="review-dl">' +
+            '<div><dt>Имя</dt><dd>' + esc(f2.name.trim()) + '</dd></div>' +
+            '<div><dt>Телефон</dt><dd>' + esc(f2.phone) + '</dd></div>' +
+            '<div><dt>Автомобиль</dt><dd>' + esc(f2.car.trim()) + '</dd></div>' +
+            '<div><dt>Адрес</dt><dd>' + esc(CONFIG.address) + '</dd></div>' +
+          '</dl>' +
+        '</div>';
+    }
+    el.bookingScroll.innerHTML = html;
+    updateBookingBar();
+  }
+
+  function openBookingLayer(){
+    clearTimeout(bookingCloseTimer);
+    state.layerOpen = true;
+    el.bookingLayer.classList.remove('hidden', 'closing');
+    renderBooking();
+    el.bookingScroll.scrollTop = 0;
+  }
+
+  function dismissBookingLayer(){
+    el.bookingLayer.classList.add('closing');
+    clearTimeout(bookingCloseTimer);
+    bookingCloseTimer = setTimeout(function(){
+      el.bookingLayer.classList.add('hidden');
+      el.bookingLayer.classList.remove('closing');
+    }, 240);
+  }
+
+  function closeBookingLayer(){
+    state.layerOpen = false;
+    dismissBookingLayer();
+    state.editingId = null;
+    state.selected = [];
+    state.selectedDay = null;
+    state.selectedTime = null;
+    state.step = 1;
+    renderAll();
+  }
+
+  function startBooking(serviceId){
+    var preset = serviceId && findService(serviceId);
+    state.selected = preset ? [serviceId] : [];
+    state.selectedDay = null;
+    state.selectedTime = null;
+    state.editingId = null;
+    state.form = state.profile
+      ? { name: state.profile.name || '', phone: state.profile.phone || '', car: state.profile.car || '' }
+      : { name: '', phone: '', car: '' };
+    state.step = preset ? 2 : 1;
+    if (state.step === 2) ensureSelectedDay();
+    openBookingLayer();
+  }
+
+  function goStep(n){
+    if (n === 2) ensureSelectedDay();
+    state.step = n;
+    renderBooking();
+    el.bookingScroll.scrollTop = 0;
+  }
+
+  function validateDetails(){
+    var name = (state.form.name || '').trim();
+    var digits = (state.form.phone || '').replace(/\D/g, '');
+    var car = (state.form.car || '').trim();
+    var msg = '';
+    var focusId = '';
+    if (name.length < 2){ msg = 'Напишите имя — хотя бы две буквы.'; focusId = 'fieldName'; }
+    else if (digits.length !== 11){ msg = 'Проверьте телефон: нужно 11 цифр.'; focusId = 'fieldPhone'; }
+    else if (!car){ msg = 'Добавьте автомобиль — марку, модель или номер.'; focusId = 'fieldCar'; }
+    if (msg){
+      var err = document.getElementById('formError');
+      if (err){ err.textContent = msg; err.classList.remove('hidden'); }
+      var field = document.getElementById(focusId);
+      if (field) field.focus();
+      return false;
+    }
+    saveProfile({ name: name, phone: state.form.phone, car: car });
+    renderProfileButton();
+    return true;
+  }
+
+  function handleBookingNext(){
+    if (state.step === 1){
+      if (!state.selected.length) return;
+      goStep(2);
+    } else if (state.step === 2){
+      if (!state.selectedTime) return;
+      goStep(3);
+    } else if (state.step === 3){
+      if (validateDetails()) goStep(4);
+    } else if (state.step === 4){
+      confirmBooking();
+    }
+  }
+
+  function confirmBooking(){
+    var editing = state.editingId;
+    var existing = null;
+    if (editing){
+      for (var i = 0; i < state.bookings.length; i++){
+        if (state.bookings[i].id === editing){ existing = state.bookings[i]; break; }
+      }
+    }
+    var booking = {
+      id: existing ? existing.id : 'b' + Date.now(),
+      services: state.selected.slice(),
+      date: state.selectedDay,
+      time: state.selectedTime,
+      name: state.form.name.trim(),
+      phone: state.form.phone,
+      car: state.form.car.trim(),
+      status: 'confirmed',
+      createdAt: existing ? existing.createdAt : new Date().toISOString()
+    };
+    if (existing){
+      state.bookings = state.bookings.map(function(b){ return b.id === existing.id ? booking : b; });
+    } else {
+      state.bookings.push(booking);
+    }
+    saveBookings();
+    state.layerOpen = false;
+    dismissBookingLayer();
+    state.editingId = null;
+    state.selected = [];
+    state.selectedDay = null;
+    state.selectedTime = null;
+    state.step = 1;
+    state.view = 'home';
+    renderAll();
+    el.main.scrollTop = 0;
+    showToast(editing ? 'Запись перенесена' : 'Запись подтверждена');
+  }
+
+  function openReschedule(id){
+    var b = null;
+    for (var i = 0; i < state.bookings.length; i++){
+      if (state.bookings[i].id === id && state.bookings[i].status === 'confirmed'){ b = state.bookings[i]; break; }
+    }
+    if (!b) return;
+    state.editingId = b.id;
+    state.selected = b.services.slice();
+    state.selectedDay = b.date;
+    state.selectedTime = b.time;
+    state.form = { name: b.name, phone: b.phone, car: b.car };
+    state.step = 2;
+    ensureSelectedDay();
+    openBookingLayer();
+  }
+
+  function togglePick(btn){
+    var id = btn.getAttribute('data-pick');
+    var idx = state.selected.indexOf(id);
+    if (idx === -1) state.selected.push(id);
+    else state.selected.splice(idx, 1);
+    var on = state.selected.indexOf(id) !== -1;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+    updateBookingBar();
+  }
+
+  /* ---------- профиль ---------- */
+  function openProfileSheet(){
+    renderProfileSheet();
+    el.sheetBackdrop.classList.remove('hidden');
+    el.profileSheet.classList.add('open');
+    el.profileSheet.setAttribute('aria-hidden', 'false');
+  }
+  function closeProfileSheet(){
+    el.profileSheet.classList.remove('open');
+    el.profileSheet.setAttribute('aria-hidden', 'true');
+    el.sheetBackdrop.classList.add('hidden');
+  }
+  function renderProfileSheet(){
+    var p = state.profile || { name: '', phone: '', car: '' };
+    var initials = p.name ? p.name.trim().charAt(0).toUpperCase() : '';
+    var head = initials
+      ? 'Ваши данные на этом устройстве'
+      : 'Появятся здесь после первой записи';
+    el.profileBody.innerHTML =
+      '<div class="sheet-head">' +
+        '<div class="sheet-avatar">' + (initials ? esc(initials) : icon('i-user')) + '</div>' +
+        '<div class="sheet-headtext"><h2 id="profileTitle">Личный кабинет</h2><p>' + head + '</p></div>' +
+        '<button class="icon-btn" type="button" data-action="close-profile" aria-label="Закрыть">' + icon('i-close') + '</button>' +
+      '</div>' +
+      '<form id="profileForm" class="profile-form" novalidate>' +
+        '<label class="field">Имя<input id="profileName" name="pname" type="text" autocomplete="name" placeholder="Как к вам обращаться" value="' + esc(p.name || '') + '"></label>' +
+        '<label class="field">Телефон<input id="profilePhone" name="pphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" value="' + esc(p.phone || '') + '"></label>' +
+        '<label class="field">Автомобиль<input id="profileCar" name="pcar" type="text" autocomplete="off" placeholder="Марка, модель или номер" value="' + esc(p.car || '') + '"></label>' +
+        '<p class="form-error hidden" id="profileError" role="alert"></p>' +
+        '<button class="btn btn-blue btn-block" type="button" data-action="save-profile">Сохранить</button>' +
+        (state.profile ? '<button class="btn btn-outline btn-block" type="button" data-action="clear-profile">Очистить данные</button>' : '') +
+      '</form>' +
+      '<p class="privacy-note">Номер и имя хранятся только на этом устройстве и подставляются при записи.</p>';
+  }
+  function saveProfileFromSheet(){
+    var nameEl = document.getElementById('profileName');
+    var phoneEl = document.getElementById('profilePhone');
+    var carEl = document.getElementById('profileCar');
+    var err = document.getElementById('profileError');
+    if (!nameEl || !phoneEl || !carEl || !err) return;
+    var name = nameEl.value.trim();
+    var phone = phoneEl.value;
+    var car = carEl.value.trim();
+    var digits = phone.replace(/\D/g, '');
+    var msg = '';
+    if (name.length < 2) msg = 'Напишите имя — хотя бы две буквы.';
+    else if (digits.length !== 11) msg = 'Проверьте телефон: нужно 11 цифр.';
+    if (msg){ err.textContent = msg; err.classList.remove('hidden'); return; }
+    saveProfile({ name: name, phone: formatPhone(phone), car: car });
+    renderAll();
+    renderProfileSheet();
+    showToast('Данные сохранены');
+  }
+
+  /* ---------- диалог ---------- */
+  function openDialog(opts){
+    dialogAction = opts.onConfirm || null;
+    el.dialog.innerHTML =
+      '<h3>' + esc(opts.title) + '</h3>' +
+      '<p>' + esc(opts.text) + '</p>' +
+      '<div class="dialog-actions">' +
+        '<button class="btn btn-outline" type="button" data-action="close-dialog">' + esc(opts.cancelLabel || 'Отмена') + '</button>' +
+        '<button class="btn btn-red" type="button" data-action="confirm-dialog">' + esc(opts.confirmLabel || 'Подтвердить') + '</button>' +
+      '</div>';
+    el.dialogBackdrop.classList.remove('hidden');
+  }
+  function closeDialog(){
+    el.dialogBackdrop.classList.add('hidden');
+    dialogAction = null;
+  }
+  function askCancel(id){
+    var b = null;
+    for (var i = 0; i < state.bookings.length; i++){
+      if (state.bookings[i].id === id) { b = state.bookings[i]; break; }
+    }
+    if (!b) return;
+    openDialog({
+      title: 'Отменить запись?',
+      text: bookingDateLabel(b.date) + ', ' + b.time + '. Время освободится, а записаться снова можно в любой момент.',
+      confirmLabel: 'Отменить запись',
+      cancelLabel: 'Оставить',
+      onConfirm: function(){
+        b.status = 'canceled';
+        saveBookings();
+        renderAll();
+        showToast('Запись отменена');
+      }
+    });
+  }
+  function askClear(){
+    openDialog({
+      title: 'Очистить данные?',
+      text: 'Профиль и все записи на этом устройстве будут удалены. Восстановить их будет нельзя.',
+      confirmLabel: 'Очистить',
+      cancelLabel: 'Оставить',
+      onConfirm: function(){
+        state.profile = null;
+        state.bookings = [];
+        try {
+          localStorage.removeItem(STORAGE.profile);
+          localStorage.removeItem(STORAGE.bookings);
+        } catch (e) {}
+        closeProfileSheet();
+        state.view = 'home';
+        renderAll();
+        el.main.scrollTop = 0;
+        showToast('Данные очищены');
+      }
+    });
+  }
+
+  /* ---------- события ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+
+    var tabEl = t.closest('[data-tab]');
+    if (tabEl){
+      switchTab(tabEl.getAttribute('data-tab'));
+      return;
+    }
+
+    var actionEl = t.closest('[data-action]');
+    if (actionEl){
+      var a = actionEl.getAttribute('data-action');
+      if (a === 'start-booking'){ startBooking(null); return; }
+      if (a === 'go-services'){ switchTab('services'); return; }
+      if (a === 'open-category'){
+        var cat = actionEl.getAttribute('data-cat');
+        switchTab('services');
+        requestAnimationFrame(function(){
+          var node = document.getElementById('cat-' + cat);
+          if (node) node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        return;
+      }
+      if (a === 'book-service'){ startBooking(actionEl.getAttribute('data-service')); return; }
+      if (a === 'reschedule'){ openReschedule(actionEl.getAttribute('data-id')); return; }
+      if (a === 'cancel'){ askCancel(actionEl.getAttribute('data-id')); return; }
+      if (a === 'booking-back'){
+        if (state.step > 1) goStep(state.step - 1);
+        else closeBookingLayer();
+        return;
+      }
+      if (a === 'booking-next'){ handleBookingNext(); return; }
+      if (a === 'open-profile'){ openProfileSheet(); return; }
+      if (a === 'close-profile'){ closeProfileSheet(); return; }
+      if (a === 'save-profile'){ saveProfileFromSheet(); return; }
+      if (a === 'clear-profile'){ askClear(); return; }
+      if (a === 'close-dialog'){ closeDialog(); return; }
+      if (a === 'confirm-dialog'){
+        var fn = dialogAction;
+        closeDialog();
+        if (fn) fn();
+        return;
+      }
+    }
+
+    var pick = t.closest('[data-pick]');
+    if (pick){ togglePick(pick); return; }
+
+    var day = t.closest('[data-day]');
+    if (day){
+      state.selectedDay = day.getAttribute('data-day');
+      state.selectedTime = null;
+      renderBooking();
+      return;
+    }
+
+    var slot = t.closest('[data-slot]');
+    if (slot && !slot.disabled){
+      state.selectedTime = slot.getAttribute('data-slot');
+      var allSlots = el.bookingScroll.querySelectorAll('.slot');
+      for (var i = 0; i < allSlots.length; i++){
+        var on = allSlots[i] === slot;
+        allSlots[i].classList.toggle('on', on);
+        allSlots[i].setAttribute('aria-pressed', String(on));
+      }
+      updateBookingBar();
+      return;
+    }
+
+    var osBtn = t.closest('[data-os]');
+    if (osBtn){
+      var os = osBtn.getAttribute('data-os');
+      state.os = os;
+      try { localStorage.setItem(STORAGE.os, os); } catch (err) {}
+      var install = document.querySelector('.install');
+      if (install) install.outerHTML = installHTML();
+      return;
+    }
+  });
+
+  el.bookingLayer.addEventListener('input', function(e){
+    var inp = e.target;
+    if (!inp || !inp.name || !Object.prototype.hasOwnProperty.call(state.form, inp.name)) return;
+    if (inp.id === 'fieldPhone') inp.value = formatPhone(inp.value);
+    state.form[inp.name] = inp.value;
+    var err = document.getElementById('formError');
+    if (err) err.classList.add('hidden');
+  });
+
+  el.bookingLayer.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (state.step === 3) handleBookingNext();
+  });
+
+  document.addEventListener('input', function(e){
+    if (e.target && e.target.id === 'profilePhone'){
+      e.target.value = formatPhone(e.target.value);
+      var err = document.getElementById('profileError');
+      if (err) err.classList.add('hidden');
+    }
+  });
+
+  el.sheetBackdrop.addEventListener('click', closeProfileSheet);
+  el.dialogBackdrop.addEventListener('click', function(e){
+    if (e.target === el.dialogBackdrop) closeDialog();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (!el.dialogBackdrop.classList.contains('hidden')){ closeDialog(); return; }
+    if (el.profileSheet.classList.contains('open')){ closeProfileSheet(); return; }
+    if (state.layerOpen){
+      if (state.step > 1) goStep(state.step - 1);
+      else closeBookingLayer();
+    }
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
